@@ -218,3 +218,5 @@ export async function generateMetadata({ params }: PageProps) {
         description: profile.bio?.slice(0, 160) || `View ${profile.display_name}'s profile on Kalinga Vriti`,
     };
 }
+
+

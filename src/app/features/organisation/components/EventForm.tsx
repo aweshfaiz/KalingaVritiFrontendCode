@@ -65,3 +65,4 @@ export default function EventForm({ orgSlug }: { orgSlug: string }) {
     </form>
   )
 }
+

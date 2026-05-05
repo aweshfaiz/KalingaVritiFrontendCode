@@ -41,3 +41,4 @@ console.log('MEMBERS FETCHED:', members);
 console.log('MEMBERS ERROR:', error);
   return <SettingsClient org={{ ...org, members: members ?? [] }} />;
 }
+

@@ -40,3 +40,4 @@ export default async function UserModuleLayout({ children }: { children: React.R
         </SidebarProvider>
     );
 }
+

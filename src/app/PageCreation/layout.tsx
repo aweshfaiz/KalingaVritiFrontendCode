@@ -12,3 +12,4 @@ export default async function PageCreationLayout({ children }: { children: React
 
     return <>{children}</>;
 }
+

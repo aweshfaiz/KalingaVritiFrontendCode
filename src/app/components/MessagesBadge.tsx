@@ -170,3 +170,4 @@ export default function MessagesBadge({ initialCount, actorId }: MessagesBadgePr
         </Link>
     );
 }
+

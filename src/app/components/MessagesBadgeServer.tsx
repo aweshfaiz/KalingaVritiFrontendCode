@@ -42,3 +42,4 @@ export default async function MessagesBadgeServer() {
         return <MessagesBadge initialCount={0} />;
     }
 }
+

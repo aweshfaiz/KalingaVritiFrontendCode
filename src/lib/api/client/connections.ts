@@ -214,3 +214,4 @@ export async function getBlockedUsers(): Promise<ClientResult<BlockedUser[]>> {
 
     return success(blockedUsers);
 }
+
