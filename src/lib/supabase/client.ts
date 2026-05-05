@@ -25,6 +25,7 @@ export type FrontendQueryResult<T = any> = Promise<{
   count?: number;
 }>;
 
+
 export type FrontendQueryBuilder = {
   select: (columns: string, opts?: Record<string, any>) => FrontendQueryBuilder;
   eq: (column: string, value: unknown) => FrontendQueryBuilder;
