@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  --font-script: var(--font-dancing);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: clip;
+  width: 100%;
+}
+
+
+
+/* Hide scrollbar globally */
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overflow-x: clip;
+}
+
+/* ================= TYPOGRAPHY ================= */
+
+.font-heading {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-dancing), cursive;
+}
+
+/* Elegant heading styles */
+.heading-xl {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.heading-lg {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Text balance for better readability */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Gradient text styles */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Elegant underline effect */
+.elegant-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.elegant-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #f4c430, #e8a928);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.elegant-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.media-protect {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ================= HERO SECTION ANIMATIONS ================= */
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shimmer effect for buttons and cards */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Pulse glow effect */
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(244, 196, 48, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(244, 196, 48, 0.6);
+  }
+}
+
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(26, 0, 5, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth transitions for interactive elements */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text gradient utility */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f4c430 0%, #fcd34d 50%, #f4c430 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero section specific styles */
+.hero-gradient {
+  background: linear-gradient(135deg,
+      #1a0005 0%,
+      #5a001d 35%,
+      #7A0027 65%,
+      #8a0223 100%);
+}
+
+/* Image hover shine effect */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent);
+  transition: left 0.6s ease;
+}
+
+.shine-effect:hover::after {
+  left: 100%;
+}
+
+/* ================= LENIS SMOOTH SCROLL ================= */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ================= OPTIMIZED CSS ANIMATIONS ================= */
+
+/* Slow pulse for background orbs - GPU accelerated */
+@keyframes pulseSlow {
+
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.15) translate3d(20px, 15px, 0);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulseSlowReverse {
+
+  0%,
+  100% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1) translate3d(-20px, -10px, 0);
+    opacity: 0.3;
+  }
+}
+
+/* Floating particle animation */
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(0, -150px, 0);
+    opacity: 0;
+  }
+}
+
+/* Floating dots animation */
+/* ================= ALPENITE SCROLL ANIMATIONS ================= */
+
+:root {
+  --items: min(30rem, 80vw);
+  /* Use 'view()' by default for modern browsers */
+  scroll-behavior: smooth;
+}
+
+@keyframes clip {
+  to {
+    transform: scale(3.5);
+  }
+}
+
+@keyframes moveup {
+  to {
+    transform: translateY(var(--moveup));
+  }
+}
+
+@keyframes horizontal-scroll {
+  to {
+    transform: translateX(calc((var(--items) * -3) + 15vw));
+  }
+}
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(4rem);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility classes for scroll animations */
+.scroll-timeline-page {
+  scroll-timeline: --page block;
+}
+
+.animate-clip {
+  animation: linear clip 1 forwards;
+  animation-timeline: --page;
+  animation-range: entry 0% exit 100%;
+}
+
+.horizontal-scroll-container {
+  /* Requires a container with a defined height for the scroll duration */
+  view-timeline-name: --horizontal-section;
+  view-timeline-axis: block;
+}
+
+.horizontal-scroll-content {
+  animation: linear horizontal-scroll 1 forwards;
+  animation-timeline: --horizontal-section;
+  animation-range: entry 100vh exit 100vh;
+  /* Adjust range based on section height */
+}
+
+/* Fallback for browsers without animation-timeline support */
+@supports not (animation-timeline: view()) {
+  .horizontal-scroll-content {
+    animation: none;
+    overflow-x: auto;
+    display: flex;
+    gap: 2rem;
+  }
+}
+
+/* =============================================================================
+ * GLOBAL INPUT VISIBILITY OVERRIDES
+ *
+ * TEXT COLOR: Uses :where() for zero specificity — acts as a sensible default
+ * that ANY class (text-white, text-gray-900, etc.) can override. This prevents
+ * breaking dark-themed pages (login) while ensuring inputs without explicit
+ * color classes get dark readable text.
+ *
+ * PLACEHOLDERS: Uses !important to guarantee consistent darker placeholder
+ * text across the site, overriding Tailwind's placeholder-gray-300/400 etc.
+ * ============================================================================= */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"])),
+:where(textarea),
+:where(select) {
+  color: #111827;
+}
+
+input::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: #4b5563 !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"])),
+  :where(textarea),
+  :where(select) {
+    color: #010919;
+  }
+
+  input::placeholder,
+  textarea::placeholder,
+  select::placeholder {
+    color: #9ca3af !important;
+  }
+}
